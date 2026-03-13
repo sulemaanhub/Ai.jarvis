@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Iron Man Jarvis AI</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+background:radial-gradient(circle,#001a1a,#000000);
+font-family:Arial;
+color:#00ffff;
+text-align:center;
+overflow:hidden;
+}
+
+/* background animation */
+
+body::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background:url("https://www.transparenttextures.com/patterns/stardust.png");
+animation:stars 80s linear infinite;
+opacity:0.3;
+}
+
+@keyframes stars{
+0%{transform:translate(0,0);}
+100%{transform:translate(-600px,-600px);}
+}
+
+/* title */
+
+h1{
+margin-top:30px;
+font-size:45px;
+letter-spacing:3px;
+text-shadow:0 0 30px cyan;
+}
+
+/* clock */
+
+#clock{
+font-size:22px;
+margin-top:10px;
+}
+
+/* core */
+
+.core{
+width:260px;
+height:260px;
+border-radius:50%;
+border:6px solid cyan;
+margin:60px auto;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+box-shadow:0 0 50px cyan,inset 0 0 60px cyan;
+animation:rotate 8s linear infinite,pulse 2s infinite alternate;
+}
+
+@keyframes rotate{
+0%{transform:rotate(0deg);}
+100%{transform:rotate(360deg);}
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 20px cyan,inset 0 0 20px cyan;}
+100%{box-shadow:0 0 80px cyan,inset 0 0 60px cyan;}
+}
+
+/* button */
+
+button{
+padding:15px 45px;
+font-size:18px;
+border-radius:40px;
+border:2px solid cyan;
+background:transparent;
+color:#00ffff;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:cyan;
+color:black;
+box-shadow:0 0 25px cyan;
+}
+
+/* result */
+
+#result{
+margin-top:30px;
+font-size:22px;
+background:rgba(0,255,255,0.1);
+border:1px solid cyan;
+padding:15px 25px;
+border-radius:12px;
+display:inline-block;
+}
+
+/* side panels */
+
+.panel{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+width:200px;
+height:260px;
+border:1px solid cyan;
+border-radius:15px;
+background:rgba(0,255,255,0.05);
+box-shadow:0 0 20px cyan;
+padding:15px;
+}
+
+.left{left:40px;}
+.right{right:40px;}
+
+.panel h3{
+margin-top:0;
+font-size:18px;
+text-shadow:0 0 10px cyan;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>JARVIS AI</h1>
+
+<div id="clock"></div>
+
+<div class="panel left">
+<h3>System</h3>
+<p>Voice Recognition</p>
+<p>AI Assistant</p>
+<p>Command Control</p>
+</div>
+
+<div class="panel right">
+<h3>Status</h3>
+<p>System Online</p>
+<p>Microphone Ready</p>
+<p>Network Active</p>
+</div>
+
+<div class="core">
+AI CORE
+</div>
+
+<button onclick="startListening()">🎤 Activate Jarvis</button>
+
+<p id="result">Waiting for command...</p>
+
+<script>
+
+/* clock */
+
+function updateClock(){
+let now=new Date();
+document.getElementById("clock").innerHTML=now.toLocaleTimeString();
+}
+
+setInterval(updateClock,1000);
+
+/* speak */
+
+function speak(text){
+let speech=new SpeechSynthesisUtterance(text);
+speech.lang="en-US";
+window.speechSynthesis.speak(speech);
+}
+
+/* voice recognition */
+
+function startListening(){
+
+const recognition=new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+recognition.lang="en-US";
+
+recognition.start();
+
+recognition.onresult=function(event){
+
+let command=event.results[0][0].transcript.toLowerCase();
+
+document.getElementById("result").innerHTML="You said: "+command;
+
+/* greetings */
+
+if(command.includes("hi") || command.includes("hello")){
+speak("Hello! How can I assist you today?");
+}
+
+else if(command.includes("good morning")){
+speak("Good morning! I hope you have a great day.");
+}
+
+else if(command.includes("good afternoon")){
+speak("Good afternoon! How can I help you?");
+}
+
+else if(command.includes("good evening")){
+speak("Good evening! What can I do for you?");
+}
+
+else if(command.includes("good night")){
+speak("Good night! Have a peaceful sleep.");
+}
+
+else if(command.includes("bye") || command.includes("goodbye")){
+speak("Goodbye! Have a nice day.");
+}
+
+else if(command.includes("thank you") || command.includes("thanks")){
+speak("You're welcome. I am always here to help.");
+}
+
+else if(command.includes("how are you")){
+speak("I am functioning perfectly. Thank you for asking.");
+}
+
+else if(command.includes("who are you")){
+speak("I am Jarvis, your personal artificial intelligence assistant.");
+}
+
+/* time */
+
+else if(command.includes("time")){
+let time=new Date().toLocaleTimeString();
+speak("The time is "+time);
+}
+
+/* date */
+
+else if(command.includes("date")){
+let date=new Date().toDateString();
+speak("Today is "+date);
+}
+
+/* websites */
+
+else if(command.includes("youtube")){
+speak("Opening YouTube");
+window.open("https://youtube.com");
+}
+
+else if(command.includes("whatsapp")){
+speak("Opening WhatsApp");
+window.open("https://web.whatsapp.com");
+}
+
+else if(command.includes("instagram") || command.includes("insta")){
+speak("Opening Instagram");
+window.open("https://instagram.com");
+}
+
+else if(command.includes("facebook")){
+speak("Opening Facebook");
+window.open("https://facebook.com");
+}
+
+else if(command.includes("twitter") || command.includes("x")){
+speak("Opening Twitter");
+window.open("https://twitter.com");
+}
+
+else if(command.includes("snapchat") || command.includes("snap")){
+speak("Opening Snapchat");
+window.open("https://web.snapchat.com");
+}
+
+else if(command.includes("google")){
+speak("Opening Google");
+window.open("https://google.com");
+}
+
+/* search */
+
+else{
+speak("Searching Google for "+command);
+window.open("https://www.google.com/search?q="+command);
+}
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
